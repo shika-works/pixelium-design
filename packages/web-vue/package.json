@@ -1,6 +1,6 @@
 {
 	"name": "@pixelium/web-vue",
-	"version": "0.2.2",
+	"version": "0.2.3-alpha",
 	"type": "module",
 	"main": "./dist/pixelium-vue.js",
 	"exports": {
@@ -77,7 +77,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/shika-works/pixelium-design"
+		"url": "git+https://github.com/shika-works/pixelium-design.git"
 	},
 	"author": {
 		"name": "Shika Kokou",

@@ -392,7 +392,7 @@ const popoverVisibleUpdateHandler = (value: boolean) => {
 }
 
 const darkMode = useDarkMode()
-const [polygon] = useDraw(wrapperRef, canvasRef, pixelSize, {
+useDraw(wrapperRef, canvasRef, pixelSize, {
 	darkMode,
 	first,
 	last,
@@ -458,9 +458,6 @@ const renderInner = () => {
 				}}
 				tabindex={disabledComputed.value || readonlyComputed.value ? -1 : 0}
 				ref={contentRef}
-				style={{
-					clipPath: `polygon(${polygon.value})`
-				}}
 			>
 				{showText.value && <span>{formattedColorString.value}</span>}
 				{props.showIcon && (

@@ -1,3 +1,4 @@
+import type { ComputedRef, Ref, ShallowRef } from 'vue'
 import type { NumberOrPercentage, RestAttrs } from '../share/type'
 
 export type CardProps = {
@@ -42,11 +43,98 @@ export type CardProps = {
 	 */
 	closable?: boolean
 	/**
-	 * @property {boolean} [pollSizeChange=false]
-	 * @version 0.2.0
+	 * @property {CardCustomDraw} [customDraw]
+	 * @beta
+	 * @version 0.2.3-alpha
 	 */
-	pollSizeChange?: boolean
+	customDraw?: CardCustomDraw
 }
+
+/**
+ * @beta
+ */
+export type CardCustomDrawTools = {
+	/**
+	 * @property {(theme: string, level: number) => RgbaColor | null} getGlobalThemeColor
+	 * @version 0.2.3-alpha
+	 */
+	getGlobalThemeColor: typeof import('../share/util/color').getGlobalThemeColor
+	/**
+	 * @property {(theme: string, level: number) => string} getGlobalThemeColorString
+	 * @version 0.2.3-alpha
+	 */
+	getGlobalThemeColorString: typeof import('../share/util/color').getGlobalThemeColorString
+	/**
+	 * @property {} canvasPreprocess
+	 * @version 0.2.3-alpha
+	 */
+	canvasPreprocess: typeof import('../share/util/plot').canvasPreprocess
+	/**
+	 * @property {} drawRoundRect
+	 * @version 0.2.3-alpha
+	 */
+	drawRoundRect: typeof import('../share/util/plot').drawRoundRect
+	/**
+	 * @property {} fillPolygon
+	 * @version 0.2.3-alpha
+	 */
+	fillPolygon: typeof import('../share/util/plot').fillPolygon
+	/**
+	 * Sets the polygon points of the content layer's `clip-path`, in canvas coordinates.
+	 * Pass an empty string to remove the clip.
+	 * @property {(val: string) => void} setBorderPolygon
+	 * @version 0.2.3-alpha
+	 */
+	setBorderPolygon: (val: string) => void
+}
+
+/**
+ * @beta
+ */
+export type CardCustomDrawState = {
+	/**
+	 * @property {ComputedRef<Record<string, unknown>>} attrs
+	 * @version 0.2.3-alpha
+	 */
+	attrs: ComputedRef<Record<string, unknown>>
+	/**
+	 * @property {ComputedRef<CardProps>} props
+	 * @version 0.2.3-alpha
+	 */
+	props: ComputedRef<CardProps>
+	/**
+	 * @property {Readonly<Ref<number>>} pixelSize
+	 * @version 0.2.3-alpha
+	 */
+	pixelSize: Readonly<Ref<number>>
+	/**
+	 * @property {ComputedRef<boolean>} darkMode
+	 * @version 0.2.3-alpha
+	 */
+	darkMode: ComputedRef<boolean>
+}
+
+/**
+ * @beta
+ */
+export type CardCustomDrawRefs = {
+	/**
+	 * @property {ShallowRef<HTMLDivElement | null>} wrapperRef
+	 * @version 0.2.3-alpha
+	 */
+	wrapperRef: ShallowRef<HTMLDivElement | null>
+	/**
+	 * @property {ShallowRef<HTMLCanvasElement | null>} canvasRef
+	 * @version 0.2.3-alpha
+	 */
+	canvasRef: ShallowRef<HTMLCanvasElement | null>
+}
+
+export type CardCustomDraw = (
+	tools: CardCustomDrawTools,
+	state: CardCustomDrawState,
+	refs: CardCustomDrawRefs
+) => any
 
 export type CardEvents = {
 	/**
