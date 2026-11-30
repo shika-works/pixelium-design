@@ -9,11 +9,20 @@ import {
 import { parse } from 'comment-parser'
 import { camelCase } from 'parsnip-kit'
 
+const BETA_BADGE = '<Badge type="warning" text="Beta" />'
+
+const hasBetaTag = (node: TypeAliasDeclaration | InterfaceDeclaration) => {
+	return node
+		.getJsDocs()
+		.some((doc) => doc.getTags().some((tag) => tag.getTagName() === 'beta'))
+}
+
 const resolveJsDoc = (
 	prop: PropertySignature | IndexSignatureDeclaration,
 	nodeName: string,
 	nodeApiType: 'props' | 'events' | 'slots',
-	container: PropItem[]
+	container: PropItem[],
+	nodeBeta: boolean
 ) => {
 	let version = '',
 		propType = ''
@@ -22,6 +31,7 @@ const resolveJsDoc = (
 	if (jsDocs) {
 		const parsed = parse(jsDocs)
 		version = parsed[0]?.tags.find((tag) => tag.tag === 'version')?.name || ''
+		const isBeta = parsed[0]?.tags.some((tag) => tag.tag === 'beta') || false
 		if (nodeApiType === 'props') {
 			const propertyTag = parsed[0]?.tags.find((tag) => tag.tag === 'property')
 			const name = propertyTag?.name || feedbackName
@@ -35,6 +45,8 @@ const resolveJsDoc = (
 					nodeName,
 					nodeApiType,
 					version,
+					nodeBeta,
+					beta: isBeta,
 					props: {
 						prop: name,
 						type: propType,
@@ -99,6 +111,8 @@ type PropItem = {
 	nodeApiType: string
 	nodeName: string
 	version: string
+	nodeBeta?: boolean
+	beta?: boolean
 	props?: {
 		prop: string
 		type: string
@@ -132,12 +146,13 @@ function getProps(node: TypeAliasDeclaration | InterfaceDeclaration, compName: s
 				? 'slots'
 				: 'props'
 	if (!nodeApiType) return props
+	const nodeBeta = hasBetaTag(node)
 	node
 		.getDescendantsOfKind(SyntaxKind.PropertySignature)
-		.forEach((e) => resolveJsDoc(e, nodeName, nodeApiType, props))
+		.forEach((e) => resolveJsDoc(e, nodeName, nodeApiType, props, nodeBeta))
 	node
 		.getDescendantsOfKind(SyntaxKind.IndexSignature)
-		.forEach((e) => resolveJsDoc(e, nodeName, nodeApiType, props))
+		.forEach((e) => resolveJsDoc(e, nodeName, nodeApiType, props, nodeBeta))
 	return props
 }
 
@@ -175,6 +190,7 @@ function propsToMarkdown(
 					docMap[`${camelCase(nodeName)}.${item.props?.prop || ''}`] ||
 					docMap[item.props?.prop || ''] ||
 					''
+				const betaBadge = item.beta ? `${BETA_BADGE} ` : ''
 
 				const name = (item.props?.prop || '').replaceAll('|', '\\|')
 				return `| ${name} | \`${item.props?.type.replaceAll('|', '\\|') || ' '}\` | ${
@@ -185,7 +201,9 @@ function propsToMarkdown(
 						: lang === 'zh'
 							? '否'
 							: 'False'
-				} | \`${item.props?.defaultValue.replaceAll('|', '\\|') || ' '}\` | ${description.replaceAll('|', '\\|')} | ${item.version} |`
+				} | \`${item.props?.defaultValue.replaceAll('|', '\\|') || ' '}\` | ${(
+					betaBadge + description
+				).replaceAll('|', '\\|')} | ${item.version} |`
 			})
 			return [headerLine, separatorLine, ...rows].join('\n')
 		} else if (group.nodeApiType === 'events') {
@@ -250,7 +268,8 @@ export function resolve(
 			const name = (node as any).getName()
 			const props = getProps(node as any, compName)
 			if (props.length) {
-				ans.push(`### ${name}\n${propsToMarkdown(props, lang, docMap)}`)
+				const headingBadge = props[0]?.nodeBeta ? ` ${BETA_BADGE}` : ''
+				ans.push(`### ${name}${headingBadge}\n${propsToMarkdown(props, lang, docMap)}`)
 			}
 		}
 	})

@@ -6,6 +6,21 @@
 ]]]
 
 [[[zh
+## v0.2.3-alpha
+- 新增：
+  - Card 新增属性 `customDraw` 用于自定义渲染。
+- 调整：
+  - 移除了 Card 组件上的 `pollSizeChange` 属性。
+]]]
+[[[en
+## v0.2.3-alpha
+- Added:
+  - Card: new `customDraw` prop for custom rendering.
+- Adjustments:
+  - Removed the `pollSizeChange` prop from the component.
+]]]
+
+[[[zh
 ## v0.2.2
 - 调整：
   PromptSwitch 组件未选中时文字置灰。
@@ -16,6 +31,7 @@
   - 优化 canvas 绘制触发时机，修复 ResizeObserver 和 Vue 更新页面触发时机不同引起的闪烁。
 ]]]
 [[[en
+## v0.2.2
 - Adjustments:
   - PromptSwitch component: text is now greyed out when unselected.
   - Select component: lightened the color of the right-side arrow icon.
