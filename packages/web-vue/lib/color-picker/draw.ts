@@ -1,4 +1,4 @@
-import { ref, watch } from 'vue'
+import { watch } from 'vue'
 import { alphaBlend, getGlobalThemeColor } from '../share/util/color'
 import { canvasPreprocess, drawRoundRect, fillPolygon } from '../share/util/plot'
 import type { ComputedRef, Ref, ShallowRef } from 'vue'
@@ -106,8 +106,6 @@ export const useDraw = (
 		rgbColor
 	} = options
 
-	const polygon = ref('')
-
 	const drawPixel = () => {
 		const preprocessData = canvasPreprocess(wrapperRef, canvasRef)
 		if (!preprocessData) {
@@ -186,6 +184,4 @@ export const useDraw = (
 		},
 		{ deep: true }
 	)
-
-	return [polygon]
 }

@@ -35,7 +35,7 @@
 	</div>
 </template>
 <script setup lang="ts">
-import { computed, shallowRef, toRef, useSlots } from 'vue'
+import { computed, shallowRef, toRef, useAttrs, useSlots } from 'vue'
 import type { CardProps, CardEvents } from './type'
 import { useDrawPixel } from './draw'
 import Times from '@hackernoon/pixel-icon-library/icons/SVG/regular/times.svg'
@@ -63,13 +63,16 @@ const closeHandler = (e: MouseEvent) => {
 	}
 }
 
+const attrs = useAttrs()
+
 const [polygon] = useDrawPixel(wrapperRef, canvasRef, {
 	bordered: toRef(props, 'bordered'),
 	borderRadius: toRef(props, 'borderRadius'),
 	shape: toRef(props, 'shape'),
-	pollSizeChange: toRef(props, 'pollSizeChange')
+	customDraw: toRef(props, 'customDraw'),
+	attrs: computed(() => attrs),
+	props: computed(() => props)
 })
-
 const areaStyle = computed(() => {
 	if (polygon.value) {
 		return {

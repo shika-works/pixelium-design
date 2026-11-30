@@ -1,4 +1,4 @@
-import { clamp, isArray, isNumber } from 'parsnip-kit'
+import { clamp, isArray, isNumber, isString } from 'parsnip-kit'
 import type { NumberOrPercentage, RgbaColor } from '../type'
 import { fillArr } from './common'
 import type { ShallowRef } from 'vue'
@@ -565,12 +565,12 @@ const calcInnerPoints = (
 export const fillPolygon = (
 	ctx: CanvasRenderingContext2D,
 	points: [number, number][],
-	color: RgbaColor
+	color: RgbaColor | string
 ) => {
 	if (!points.length) {
 		return
 	}
-	ctx.fillStyle = rgbaColor2string(color)
+	ctx.fillStyle = isString(color) ? color : rgbaColor2string(color)
 	ctx.beginPath()
 	ctx.moveTo(points[0][0], points[0][1])
 	for (let i = 1; i < points.length; i++) {
@@ -772,7 +772,7 @@ export type DrawRoundRectOptions = {
 
 export const drawRoundRect = (
 	ctx: CanvasRenderingContext2D,
-	borderColor: RgbaColor | null | undefined,
+	borderColor: RgbaColor | string | null | undefined,
 	pixelSize: number,
 	options: DrawRoundRectOptions = {}
 ): [number, number][] => {
@@ -818,7 +818,7 @@ export const drawRoundRect = (
 
 	const paint = borderColor != null
 	if (borderColor) {
-		ctx.fillStyle = rgbaColor2string(borderColor)
+		ctx.fillStyle = isString(borderColor) ? borderColor : rgbaColor2string(borderColor)
 	}
 
 	const offsetsByCorner: [number, number][][] = []

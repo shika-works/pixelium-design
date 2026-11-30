@@ -462,3 +462,9 @@ export type {
 	CustomRecognize,
 	CustomRecognizeOptions
 } from './prompt-speech-provider/type.ts'
+export type {
+	CardCustomDrawTools,
+	CardCustomDrawState,
+	CardCustomDrawRefs,
+	CardCustomDraw
+} from './card/type.ts'
